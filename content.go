@@ -56,7 +56,7 @@ type project struct {
 
 var resumeWork = []project{
 	{Name: "AMINAL", Year: "2026", Stack: "Python · Whisper · Ollama", URL: github + "/Aminal-Public",
-		About: "Local-first voice assistant for Windows: speech, LLM intent, vision and text-to-speech fully on-device. 29K lines of Python, 125 commands, 849 tests."},
+		About: "Local-first voice assistant for Windows: speech, LLM intent, vision and text-to-speech fully on-device. 75K lines of Python, 219 commands, 2,300+ tests."},
 	{Name: "Locals", Year: "2026", Stack: "Python · Ollama · Agents", URL: site + "/Locals/",
 		About: "A town of AI users that test web and Android apps the way real people do: 114 locals from 9 job families, human limits enforced in code, not the prompt. Two-stage agents finish 83% of tasks, close to the 78% real people manage, on a 4B local model."},
 	{Name: "Fill.ai", Year: "2026", Stack: "JS · Chrome MV3 · LLMs", URL: site + "/Fill.ai/",
@@ -74,7 +74,7 @@ var resumeWork = []project{
 var portfolio = []project{
 	{Name: "AMINAL", Tagline: "Local-first voice assistant for Windows", Year: "2026",
 		Stack: "Python · Whisper · Ollama", Stat: "Local", StatFor: "voice, vision and memory on your own GPU, nothing leaves the machine",
-		About: "Speech, LLM intent, vision and text-to-speech, all on-device. 29K lines of Python, 125 commands, 849 tests. An active project, still being extended.",
+		About: "Speech, LLM intent, vision and text-to-speech, all on-device. 75K lines of Python, 219 commands, 2,300+ tests. An active project, still being extended.",
 		URL:   github + "/Aminal-Public"},
 	{Name: "Locals", Tagline: "AI users that test your apps", Year: "2026", Badge: "Live",
 		Stack: "Python · Ollama · Agents", Stat: "114", StatFor: "AI users from 9 job families, they try your app and say where they got stuck",
