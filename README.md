@@ -45,7 +45,7 @@ The one page résumé, set for an 80 column terminal, in the site's vermilion:
 
   (01) EXPERIENCE ────────────────────────────────────────────────────────────
 
-  Software Developer Intern                                     Jan / Apr 2026
+  Software Developer Intern                                     Jan / Mar 2026
   Sedna Technologies · Mumbai
   · Shipped work across 4 client projects, working directly with clients to
     gather requirements and resolve issues.

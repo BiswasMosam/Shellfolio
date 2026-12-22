@@ -34,7 +34,7 @@ type job struct {
 var experience = []job{{
 	Role:    "Software Developer Intern",
 	Company: "Sedna Technologies",
-	When:    "Jan / Apr 2026",
+	When:    "Jan / Mar 2026",
 	Where:   "Mumbai",
 	Points: []string{
 		"Shipped work across 4 client projects, working directly with clients to gather requirements and resolve issues.",
