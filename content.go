@@ -22,9 +22,9 @@ const (
 )
 
 const summary = "A 2026 B.Tech AI & Data Science graduate who builds AI systems and ships " +
-	"them as working software: an AI form-filling Chrome extension, a fully local voice " +
-	"assistant, a mental health screening platform, and offline apps for two " +
-	"small businesses."
+	"them as tested software: a fully on-device voice assistant, an LLM-agent platform " +
+	"that usability-tests apps, an AI form-filling Chrome extension, and offline apps " +
+	"for two real businesses."
 
 type job struct {
 	Role, Company, When, Where string
@@ -56,25 +56,27 @@ type project struct {
 
 var resumeWork = []project{
 	{Name: "AMINAL", Year: "2026", Stack: "Python · Whisper · Ollama", URL: github + "/Aminal-Public",
-		About: "Local-first voice assistant for Windows: speech, LLM intent, vision and text-to-speech fully on-device. 75K lines of Python, 219 commands, 2,300+ tests."},
+		About: "Local-first voice assistant for Windows: speech, LLM intent, vision and text-to-speech fully on-device. 115K+ lines of Python, 250+ commands, 3,900+ tests."},
 	{Name: "Locals", Year: "2026", Stack: "Python · Ollama · Agents", URL: site + "/Locals/",
-		About: "A town of AI users that test web and Android apps the way real people do: 114 locals from 9 job families, human limits enforced in code, not the prompt. Two-stage agents finish 83% of tasks, close to the 78% real people manage, on a 4B local model."},
+		About: "A town of AI users that test web and Android apps the way real people do: 114 locals from 9 job families, human limits enforced in code, not the prompt. They stumble where people did in 4 of 8 published usability experiments, on a 4B local model."},
 	{Name: "Fill.ai", Year: "2026", Stack: "JS · Chrome MV3 · LLMs", URL: site + "/Fill.ai/",
 		About: "Chrome extension that fills web forms with AI from your resume. Every answer must cite a profile field or it is thrown out; a 121-check end-to-end suite runs on every push, and releases go out through CI/CD."},
+	{Name: "Dacx", Year: "2026", Stack: "Flutter · Dart · Python", URL: site + "/Dacx/",
+		About: "Turns an Android phone into a wireless Stream Deck for a Windows PC, over local WiFi with no cloud and no account: app keys, shortcuts, a trackpad, a volume knob and a Spotify remote. Public release, 400+ tests on every push."},
 	{Name: "MindFirst", Year: "2025", Stack: "Next.js · Flask · Prisma", URL: github + "/Mind-First",
-		About: "Mental health screening: a GAD-7 style pre-screen run through a Random Forest decides who takes one of 7 condition tests, then hands back self-help and a doctor booking."},
+		About: "Mental health screening, a team project: a GAD-7 style pre-screen run through a Random Forest decides who takes one of 7 condition tests, then hands back self-help and a doctor booking."},
 	{Name: "Pops & Order Control", Year: "2026", Stack: "Flutter · Dart · SQLite",
 		About: "Two offline Android apps for real small businesses: an order tracker that replaced a fabrication firm's paper diary, and a food stall order board on transactional SQLite with 13 unit tests."},
 	{Name: "Shellfolio", Year: "2026", Stack: "Go · SSH · Linux", URL: github + "/Shellfolio",
 		About: "This portfolio in a terminal: ssh mosambiswas.com. One Go binary on a Linux VPS with auto-renewed TLS, per-IP rate limiting, session caps and a least-privilege systemd service."},
 	{Name: "PixelForge", Year: "2025", Stack: "Python · PyTorch · GANs", URL: github + "/PixelForge",
-		About: "Leukemia cell classification on C-NMC at 0.89 ROC-AUC, 95% recall; a custom spectral-norm GAN augments scarce data."},
+		About: "Leukemia cell classification on C-NMC, a team project: 0.89 ROC-AUC, 95% recall; a custom spectral-norm GAN augments scarce data."},
 }
 
 var portfolio = []project{
 	{Name: "AMINAL", Tagline: "Local-first voice assistant for Windows", Year: "2026",
 		Stack: "Python · Whisper · Ollama", Stat: "Local", StatFor: "voice, vision and memory on your own GPU, nothing leaves the machine",
-		About: "Speech, LLM intent, vision and text-to-speech, all on-device. 75K lines of Python, 219 commands, 2,300+ tests. An active project, still being extended.",
+		About: "Speech, LLM intent, vision and text-to-speech, all on-device. 115K+ lines of Python, 250+ commands, 3,900+ tests. An active project, still being extended.",
 		URL:   github + "/Aminal-Public"},
 	{Name: "Locals", Tagline: "AI users that test your apps", Year: "2026", Badge: "Live",
 		Stack: "Python · Ollama · Agents", Stat: "114", StatFor: "AI users from 9 job families, they try your app and say where they got stuck",
@@ -86,11 +88,11 @@ var portfolio = []project{
 		URL:   site + "/Fill.ai/"},
 	{Name: "MindFirst", Tagline: "Mental-health screening platform", Year: "2025",
 		Stack: "Next.js · Flask · Prisma", Stat: "7", StatFor: "condition tests, gated by a GAD-7 style pre-screen",
-		About: "Mental health screening that starts before anyone knows what is wrong: a GAD-7 style pre-screen goes through a Random Forest, seven condition tests narrow it down, and the results hand back self-help and a doctor booking.",
+		About: "Mental health screening that starts before anyone knows what is wrong: a GAD-7 style pre-screen goes through a Random Forest, seven condition tests narrow it down, and the results hand back self-help and a doctor booking. A team project.",
 		URL:   github + "/Mind-First"},
 	{Name: "PixelForge", Tagline: "Medical imaging with CNNs & GANs", Year: "2025",
 		Stack: "PyTorch · GANs", Stat: "0.89", StatFor: "ROC-AUC on leukemia detection, custom GAN augments scarce data",
-		About: "Leukemia cell classification on C-NMC at 0.89 ROC-AUC and 95% recall. Labelled cells are scarce, so a custom spectral-norm GAN makes more.",
+		About: "Leukemia cell classification on C-NMC at 0.89 ROC-AUC and 95% recall. Labelled cells are scarce, so a custom spectral-norm GAN makes more. A team project.",
 		URL:   github + "/PixelForge"},
 	{Name: "PixelShift", Tagline: "In-browser batch image converter", Year: "2025", Badge: "Live",
 		Stack: "Vanilla JS · Canvas", Stat: "Zero", StatFor: "uploads, batch image conversion entirely in the browser",
@@ -98,11 +100,11 @@ var portfolio = []project{
 		URL:   site + "/PixelShift/"},
 	{Name: "Rail Mitra", Tagline: "Railway platform & track optimizer", Year: "2025",
 		Stack: "Python · OR-Tools", Stat: "Zero", StatFor: "conflict schedules, constraint programming assigns platforms & tracks",
-		About: "Assigns trains to platforms and tracks with constraint programming, so the schedule it hands back has no conflicts in it.",
+		About: "Assigns trains to platforms and tracks with constraint programming, so the schedule it hands back has no conflicts in it. A team project.",
 		URL:   github + "/RailMind"},
 	{Name: "IntelliStatement", Tagline: "LLM bank-statement analyzer", Year: "2025",
 		Stack: "FastAPI · Streamlit", Stat: "LLM", StatFor: "extraction from PDFs & images, insights via FastAPI + Streamlit",
-		About: "Reads bank statements from PDFs and photos, pulls every transaction into structured data with an LLM, then charts where the money went.",
+		About: "Reads bank statements from PDFs and photos, pulls every transaction into structured data with an LLM, then charts where the money went. A team project.",
 		URL:   github + "/LLM-bank-statement-analyzer"},
 	{Name: "Committee Connect", Tagline: "Android app for college committees", Year: "2024",
 		Stack: "Android · Java · Firebase", Stat: "4", StatFor: "built by a team of four, real-time Firebase sync for committees",
@@ -110,7 +112,7 @@ var portfolio = []project{
 		URL:   github + "/CommitteesManagement"},
 	{Name: "Sim Sim", Tagline: "Voice-driven AI desktop assistant", Year: "2024",
 		Stack: "Python · PySide6", Stat: "23", StatFor: "voice commands, from alarms to WhatsApp, in a PySide6 GUI",
-		About: "An AI desktop assistant you can talk to or type at: voice commands for the quick things, a conversational GUI for the rest.",
+		About: "An AI desktop assistant you can talk to or type at: voice commands for the quick things, a conversational GUI for the rest. A team project.",
 		URL:   github + "/SimSim-Virtual-Assistant"},
 	{Name: "Flex Card", Tagline: "Hardware-spec card generator", Year: "2024",
 		Stack: "Python · PyQt5", Stat: "PNG", StatFor: "share-ready spec cards, scans your hardware, exports one click later",
