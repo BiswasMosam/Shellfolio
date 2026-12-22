@@ -1,17 +1,23 @@
 package main
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"crypto/tls"
 	"encoding/hex"
+	"net"
 	"net/http"
 	"net/http/httptest"
+	"path/filepath"
+	"regexp"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
 	"github.com/charmbracelet/x/ansi"
 	"github.com/muesli/termenv"
+	gossh "golang.org/x/crypto/ssh"
 )
 
 func get(t *testing.T, path, agent string) *httptest.ResponseRecorder {
@@ -159,6 +165,93 @@ func TestSSHAppHandsOutItsClaimLink(t *testing.T) {
 	if !strings.Contains(m.contactPage(80), "/?ssh") {
 		t.Fatal("the Contact tab should carry the ?ssh claim link")
 	}
+}
+
+// A visitor sees the app without pressing anything, and one q gives them the
+// goodbye line and their own prompt back. The terminal here never answers a
+// question, so anything the server waits for shows up as a failure. This goes
+// through the real server, because the wait was between its parts, not in one.
+func TestVisitWithOneKey(t *testing.T) {
+	srv, err := newSSHServer("127.0.0.1:0", filepath.Join(t.TempDir(), "host_key"), 4)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ln, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	go func() { _ = srv.Serve(ln) }()
+	t.Cleanup(func() { _ = srv.Close() })
+
+	client, err := gossh.Dial("tcp", ln.Addr().String(), &gossh.ClientConfig{
+		User:            "visitor",
+		HostKeyCallback: gossh.InsecureIgnoreHostKey(),
+		Timeout:         5 * time.Second,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer client.Close()
+	session, err := client.NewSession()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var seen screen
+	session.Stdout = &seen
+	keys, err := session.StdinPipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := session.RequestPty("xterm-256color", 24, 80, gossh.TerminalModes{}); err != nil {
+		t.Fatal(err)
+	}
+	if err := session.Shell(); err != nil {
+		t.Fatal(err)
+	}
+
+	for start := time.Now(); !strings.Contains(seen.String(), portfolio[0].Name); time.Sleep(10 * time.Millisecond) {
+		if time.Since(start) > 5*time.Second {
+			t.Fatalf("no key pressed, and the app never drew: %q", seen.String())
+		}
+	}
+
+	left := make(chan error, 1)
+	go func() { left <- session.Wait() }()
+	if _, err := keys.Write([]byte("q")); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-left:
+		if err != nil {
+			t.Fatalf("q should end the session cleanly: %v", err)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("q did not end the session; is the server waiting for the terminal?")
+	}
+	if !regexp.MustCompile(`\x1b\[38;[0-9;]+m` + regexp.QuoteMeta(sshClaim)).MatchString(seen.String()) {
+		t.Error("the goodbye line should leave the claim link behind, in colour")
+	}
+	if strings.Contains(seen.String(), "\x1b]11;?") {
+		t.Error("the server asks the terminal for its background colour, which nothing here uses")
+	}
+}
+
+// screen collects what the server draws while the test reads it.
+type screen struct {
+	mu  sync.Mutex
+	buf bytes.Buffer
+}
+
+func (s *screen) Write(p []byte) (int, error) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.buf.Write(p)
+}
+
+func (s *screen) String() string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	return s.buf.String()
 }
 
 // Standing rule for everything Mosam publishes: no em or en dashes.

@@ -12,6 +12,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io"
 	"net/http"
 	"os"
 	"os/signal"
@@ -21,6 +22,7 @@ import (
 
 	"github.com/aymanbagabas/go-osc52/v2"
 	tea "github.com/charmbracelet/bubbletea"
+	"github.com/charmbracelet/lipgloss"
 	"github.com/charmbracelet/log"
 	"github.com/charmbracelet/ssh"
 	"github.com/charmbracelet/wish"
@@ -155,10 +157,40 @@ func newSSHServer(addr, hostKey string, maxSessions int) (*ssh.Server, error) {
 // app starts the interactive portfolio for one visitor.
 func app(s ssh.Session) (tea.Model, []tea.ProgramOption) {
 	pty, _, _ := s.Pty()
-	m := newModel(bm.MakeRenderer(s), clipboard(s, pty.Term))
+	m := newModel(visitorRenderer(s), clipboard(s, pty.Term))
 	m.width, m.height = pty.Window.Width, pty.Window.Height
 	m.fill(true)
 	return m, []tea.ProgramOption{tea.WithAltScreen()}
+}
+
+// visitorRenderer builds text in the colours a visitor's terminal can show, going
+// by what their ssh client says about it. It is used instead of the library's
+// bm.MakeRenderer because that one also asks the terminal for its background
+// colour, which nothing here needs, and then waits for the answer. Before the app
+// that meant an empty screen in a terminal that stays silent. After the app it
+// meant q seemed dead until another key was pressed, because the app's last key
+// read was still waiting and swallowed the answer.
+func visitorRenderer(s ssh.Session) *lipgloss.Renderer {
+	pty, _, _ := s.Pty()
+	if pty.Term == "" || pty.Term == "dumb" {
+		return renderer(termenv.Ascii)
+	}
+	env := visitorEnv(append(s.Environ(), "TERM="+pty.Term))
+	return lipgloss.NewRenderer(io.Discard, termenv.WithEnvironment(env), termenv.WithTTY(true))
+}
+
+// visitorEnv lets termenv read the visitor's environment and not the server's.
+type visitorEnv []string
+
+func (e visitorEnv) Environ() []string { return e }
+
+func (e visitorEnv) Getenv(key string) string {
+	for _, pair := range e {
+		if name, value, _ := strings.Cut(pair, "="); name == key {
+			return value
+		}
+	}
+	return ""
 }
 
 // clipboard sets the visitor's clipboard with OSC 52. Terminals that do not
@@ -198,7 +230,7 @@ func textWithoutTerminal() wish.Middleware {
 func goodbye() wish.Middleware {
 	return func(next ssh.Handler) ssh.Handler {
 		return func(s ssh.Session) {
-			p := newPalette(bm.MakeRenderer(s))
+			p := newPalette(visitorRenderer(s))
 			// Left in the visitor's scrollback after the app closes, so the
 			// claim link for this easter egg is still there to click.
 			say(s, "\n  Thanks for stopping by. Say hello: "+p.accent.Render(email)+
