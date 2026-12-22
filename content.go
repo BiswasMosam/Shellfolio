@@ -151,7 +151,7 @@ type skill struct {
 }
 
 var stack = []skill{
-	{"Programming", "Python, JavaScript, TypeScript, Java, Dart, Go, SQL, C++, C, HTML, CSS, Object-Oriented Programming"},
+	{"Programming", "Python, JavaScript, TypeScript, Java, Dart, Go, SQL, C++, C, HTML, CSS, Object-Oriented Programming, Data Structures and Algorithms"},
 	{"AI / ML", "Machine Learning, Deep Learning, Natural Language Processing (NLP), Computer Vision, Data Preprocessing, Model Evaluation, PyTorch, TensorFlow, scikit-learn, XGBoost, SHAP, OpenCV, NumPy"},
 	{"Generative AI", "Large Language Models (LLMs), AI Agents, Retrieval-Augmented Generation (RAG), Vector Embeddings, Prompt Engineering, OpenAI API, Gemini API, Claude API, Ollama, Structured Outputs (JSON Schema)"},
 	{"Backend & Web", "FastAPI, Flask, Node.js, Express.js, Next.js, React, Angular, REST APIs, WebSockets, Chrome Extensions"},
