@@ -151,11 +151,12 @@ type skill struct {
 }
 
 var stack = []skill{
-	{"Languages", "Python, JavaScript, TypeScript, Java, Dart, Go, SQL, C++, C, HTML/CSS"},
-	{"AI / ML & LLMs", "PyTorch, TensorFlow, scikit-learn, XGBoost, LightGBM, SHAP, OpenCV, GANs, LLM Agents, Ollama, OpenAI / Gemini / Claude APIs, Whisper, Local LLM Inference, Structured Outputs (JSON Schema)"},
+	{"Programming", "Python, JavaScript, TypeScript, Java, Dart, Go, SQL, C++, C, HTML, CSS, Object-Oriented Programming"},
+	{"AI / ML", "Machine Learning, Deep Learning, Natural Language Processing (NLP), Computer Vision, Data Preprocessing, Model Evaluation, PyTorch, TensorFlow, scikit-learn, XGBoost, SHAP, OpenCV, NumPy"},
+	{"Generative AI", "Large Language Models (LLMs), AI Agents, Retrieval-Augmented Generation (RAG), Vector Embeddings, Prompt Engineering, OpenAI API, Gemini API, Claude API, Ollama, Structured Outputs (JSON Schema)"},
 	{"Backend & Web", "FastAPI, Flask, Node.js, Express.js, Next.js, React, Angular, REST APIs, WebSockets, Chrome Extensions"},
 	{"Mobile & Data", "Flutter, Android (Java), SQLite, MySQL, PostgreSQL, MongoDB, Firebase, Prisma, Pandas, Streamlit"},
-	{"DevOps & Practices", "Git, GitHub Actions (CI/CD), Linux, AWS, Unit & E2E Testing, Postman, Agile/Scrum"},
+	{"DevOps & Practices", "Git, GitHub Actions (CI/CD), Linux, AWS, Unit Testing, E2E Testing, Postman, Agile, Scrum"},
 }
 
 var leadership = []string{
